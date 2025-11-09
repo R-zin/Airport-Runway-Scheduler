@@ -1,17 +1,10 @@
-"""
-Demo script for Airport Management System
-This script demonstrates all the features without requiring user input.
-"""
-
 from AirportManagementSystem import AirportManagementSystem
 from datetime import datetime, timedelta
 
 def run_demo():
-    """Run a demonstration of the Airport Management System."""
-    print("🛫 Airport Management System - Demo")
+    print("Airport Management System - Demo")
     print("=" * 50)
     
-    # Create the system
     system = AirportManagementSystem()
     
     print("\n1. Adding sample flights...")
@@ -25,27 +18,27 @@ def run_demo():
     system.schedule_flights()
     
     print("\n3. Allocating runways...")
-    system.allocate_runway()
+    system.allocate_runways()
     
     print("\n4. Finding routes between airports...")
     system.find_route("JFK", "NRT")
     system.find_route("LAX", "FRA")
-    system.find_route("JFK", "XYZ")  # Non-existent route
+    system.find_route("JFK", "XYZ")
     
     print("\n5. Displaying system status...")
-    system.display_status()
+    system.show_status()
     
     print("\n6. Canceling a flight...")
     system.cancel_flight("UA301")
     
     print("\n7. Undoing last cancellation...")
-    system.undo_last_cancellation()
+    system.undo_cancellation()
     
     print("\n8. Final system status...")
-    system.display_status()
+    system.show_status()
     
     print("\n" + "=" * 50)
-    print("Demo completed! ✈️")
+    print("Demo completed!")
     print("\nTo run the interactive version, use: python main.py")
 
 if __name__ == "__main__":

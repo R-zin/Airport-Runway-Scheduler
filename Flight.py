@@ -1,13 +1,7 @@
-"""
-Flight.py
-Represents a flight with priority and departure time.
-"""
-
 from datetime import datetime
 
 
 class Flight:
-    """Represents a flight with priority and departure time."""
     
     def __init__(self, flight_number, destination, departure_time, is_emergency=False,status='Waiting for assigning'):
         self.flight_number = flight_number
@@ -20,7 +14,6 @@ class Flight:
         self.priority = 1 if is_emergency else 2  # Lower number = higher priority
     
     def __lt__(self, other):
-        """For priority queue ordering: (priority, departure_time)"""
         if self.priority != other.priority:
             return self.priority < other.priority
         return self.departure_time < other.departure_time

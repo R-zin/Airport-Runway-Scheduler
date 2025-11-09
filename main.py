@@ -1,16 +1,10 @@
-"""
-main.py
-Main function with menu-driven interface for Airport Management System.
-"""
-
 from AirportManagementSystem import AirportManagementSystem
 
 
 def main():
-    """Main function with menu-driven interface."""
     system = AirportManagementSystem()
     
-    print("🛫 Welcome to Airport Management System")
+    print("Welcome to Airport Management System")
     print("=" * 50)
     
     while True:
@@ -37,7 +31,7 @@ def main():
             system.schedule_flights()
         
         elif choice == "3":
-            system.allocate_runway()
+            system.allocate_runways()
         
         elif choice == "4":
             start = input("Enter starting airport: ").strip().upper()
@@ -49,17 +43,17 @@ def main():
             system.cancel_flight(flight_number)
         
         elif choice == "6":
-            system.undo_last_cancellation()
+            system.undo_cancellation()
         
         elif choice == "7":
-            system.display_status()
+            system.show_status()
         
         elif choice == "8":
-            print("Thank you for using Airport Management System! ✈️")
+            print("Thank you for using Airport Management System!")
             break
         
         else:
-            print("❌ Invalid choice. Please enter 1-8.")
+            print("Invalid choice. Please enter 1-8.")
 
 
 if __name__ == "__main__":

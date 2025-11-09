@@ -1,8 +1,3 @@
-"""
-Airport Management System Package
-A modular implementation demonstrating Data Structures and Algorithms.
-"""
-
 from .Flight import Flight
 from .Runway import Runway
 from .AirportGraph import AirportGraph

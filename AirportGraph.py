@@ -1,26 +1,18 @@
-"""
-AirportGraph.py
-Graph representation of airport connections using adjacency list.
-"""
-
 import heapq
 from collections import defaultdict
 
 
 class AirportGraph:
-    """Graph representation of airport connections using adjacency list."""
     
     def __init__(self):
         self.graph = defaultdict(list)  # airport -> [(neighbor, distance), ...]
     
     def add_route(self, source, destination, distance=1):
-        """Add a bidirectional route between two airports."""
         self.graph[source].append((destination, distance))
         self.graph[destination].append((source, distance))
         print(f"✓ Route added: {source} ↔ {destination} (distance: {distance})")
     
     def find_shortest_route(self, start, destination):
-        """Find shortest route using Dijkstra's algorithm."""
         if start not in self.graph or destination not in self.graph:
             return None, float('inf')
         
@@ -34,7 +26,6 @@ class AirportGraph:
             current_distance, current_airport = heapq.heappop(heap)
             
             if current_airport == destination:
-                # Reconstruct path
                 path = []
                 while current_airport is not None:
                     path.append(current_airport)

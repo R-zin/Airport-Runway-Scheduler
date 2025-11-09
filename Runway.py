@@ -1,11 +1,4 @@
-"""
-Runway.py
-Represents a runway that can be assigned to flights.
-"""
-
-
 class Runway:
-    """Represents a runway that can be assigned to flights."""
     
     def __init__(self, runway_id):
         self.runway_id = runway_id
@@ -14,7 +7,6 @@ class Runway:
         self.current_flight_name = ""
     
     def assign_flight(self, flight):
-        """Assign a flight to this runway."""
         if self.is_available:
             self.current_flight = flight
             self.current_flight_name = flight.flight_number
@@ -23,7 +15,6 @@ class Runway:
         return False
     
     def release_runway(self):
-        """Release the runway and return the flight that was using it."""
         if not self.is_available:
             flight = self.current_flight
             flight.status = 'Taken off'
